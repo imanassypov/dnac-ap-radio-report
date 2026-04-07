@@ -1,0 +1,30 @@
+{
+    "viewGroupId": "c8bfe5c9-4941-4251-8bf5-0fb643e90816",
+    "views": [
+        {
+            "viewId": "05cfaed0-e1f8-4ee4-a596-fcaad23dda05",
+            "viewName": "AP",
+            "description": "This report contains a detailed list of Access Points in the network"
+        },
+        {
+            "viewId": "b1ff1270-e27c-416e-bccc-b929fbd8fe3b",
+            "viewName": "AP Radio",
+            "description": "This report contains a detailed list of Access Point Radios in the network"
+        },
+        {
+            "viewId": "79c9c720-afc0-4753-9a22-ce8734959f76",
+            "viewName": "AP - Usage and Client Breakdown",
+            "description": "This report provides breakdown of clients and usage by OS types, SSID and VLAN, also total usage through selected APs"
+        },
+        {
+            "viewId": "a12d49a7-b523-460b-bc97-981072715b8d",
+            "viewName": "Worst Interferers",
+            "description": "Interferers detected by AP Radio sorted descending with worst severity. (Interferers data is only available from eWLC controllers and unavailable from AireOS controllers, and Interferers with type BT Link, BT Discovery and BLE Beacon are filtered out)"
+        },
+        {
+            "viewId": "7a5476da-9ba6-11ec-b909-0242ac120002",
+            "viewName": "AP RRM Events",
+            "description": "This report contains AP RRM Events Over time grouped by APs"
+        }
+    ]
+}

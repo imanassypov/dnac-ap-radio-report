@@ -1,0 +1,465 @@
+{
+    "viewId": "b1ff1270-e27c-416e-bccc-b929fbd8fe3b",
+    "viewName": "AP Radio",
+    "description": "This report contains a detailed list of Access Point Radios in the network",
+    "viewInfo": null,
+    "schedules": [
+        {
+            "type": "SCHEDULE_NOW",
+            "default": true
+        },
+        {
+            "type": "SCHEDULE_LATER",
+            "default": false
+        },
+        {
+            "type": "SCHEDULE_RECURRENCE",
+            "default": false
+        }
+    ],
+    "deliveries": [
+        {
+            "type": "DOWNLOAD",
+            "default": true
+        },
+        {
+            "type": "NOTIFICATION",
+            "default": false
+        },
+        {
+            "type": "WEBHOOK",
+            "default": false
+        }
+    ],
+    "formats": [
+        {
+            "name": "CSV",
+            "format": "CSV",
+            "template": {
+                "jsTemplateId": "BJYghfA3z"
+            },
+            "default": true
+        },
+        {
+            "name": "Tableau Data Extract",
+            "format": "TDE",
+            "template": null,
+            "default": false
+        },
+        {
+            "name": "JSON",
+            "format": "JSON",
+            "template": null,
+            "default": false
+        }
+    ],
+    "fieldGroups": [
+        {
+            "fieldGroupName": "apDetailByRadio",
+            "fieldGroupDisplayName": "AP Detail by AP Radio",
+            "tableId": "3ab70b14-d258-11e8-a8d5-f2801f1b9345",
+            "fields": [
+                {
+                    "name": "ethernetMac",
+                    "displayName": "Ethernet MAC Address"
+                },
+                {
+                    "name": "apMac",
+                    "displayName": "AP Radio MAC Address"
+                },
+                {
+                    "name": "slot",
+                    "displayName": "Radio"
+                },
+                {
+                    "name": "name",
+                    "displayName": "AP Name"
+                },
+                {
+                    "name": "radioMode",
+                    "displayName": "Radio Mode"
+                },
+                {
+                    "name": "adminState",
+                    "displayName": "Admin State"
+                },
+                {
+                    "name": "operState",
+                    "displayName": "Operational State"
+                },
+                {
+                    "name": "frequency",
+                    "displayName": "Frequency (GHz)"
+                },
+                {
+                    "name": "siteHierarchy",
+                    "displayName": "Site"
+                },
+                {
+                    "name": "channels",
+                    "displayName": "Channels"
+                },
+                {
+                    "name": "txPower",
+                    "displayName": "Tx Power (dBm)"
+                },
+                {
+                    "name": "memory",
+                    "displayName": "Memory Usage (%)"
+                },
+                {
+                    "name": "osVersion",
+                    "displayName": "OS Version"
+                },
+                {
+                    "name": "cpu",
+                    "displayName": "CPU Usage (%)"
+                },
+                {
+                    "name": "managementIpAddress",
+                    "displayName": "IP Address"
+                },
+                {
+                    "name": "deviceModel",
+                    "displayName": "Device Model"
+                },
+                {
+                    "name": "deviceFamily",
+                    "displayName": "Device Family"
+                },
+                {
+                    "name": "platformId",
+                    "displayName": "Platform Id"
+                },
+                {
+                    "name": "nwDeviceType",
+                    "displayName": "Device Type"
+                },
+                {
+                    "name": "upTime",
+                    "displayName": "UP Time"
+                },
+                {
+                    "name": "wlcName",
+                    "displayName": "WLC Name"
+                },
+                {
+                    "name": "wlcIpAddr",
+                    "displayName": "WLC IP Address"
+                },
+                {
+                    "name": "radioNoiseMax_max",
+                    "displayName": "Max Radio Noise (dB)"
+                },
+                {
+                    "name": "radioUtil_max",
+                    "displayName": "Max Radio Utilization (%)"
+                },
+                {
+                    "name": "txUtilPct_max",
+                    "displayName": "Max TX Utilization (%)"
+                },
+                {
+                    "name": "rxUtilPct_max",
+                    "displayName": "Max RX Utilization (%)"
+                },
+                {
+                    "name": "radioIntf_max",
+                    "displayName": "Max Radio Interference (%)"
+                },
+                {
+                    "name": "radioClientCount_max",
+                    "displayName": "Max Client Count"
+                },
+                {
+                    "name": "radioClientCount_avg",
+                    "displayName": "Average Client Count"
+                },
+                {
+                    "name": "txBytes_sum",
+                    "displayName": "Tx (MB)"
+                },
+                {
+                    "name": "rxBytes_sum",
+                    "displayName": "Rx (MB)"
+                },
+                {
+                    "name": "radioAirQualMax_max",
+                    "displayName": "Max Radio Air Quality (%)"
+                },
+                {
+                    "name": "txUtil_avg",
+                    "displayName": "Average Tx Utilization (bps)"
+                },
+                {
+                    "name": "rxUtil_avg",
+                    "displayName": "Average Rx Utilization (bps)"
+                }
+            ]
+        }
+    ],
+    "filters": [
+        {
+            "isSeeded": false,
+            "name": "TimeRange",
+            "displayName": "Time Range",
+            "type": "TIME_RANGE",
+            "dataType": null,
+            "filterSource": null,
+            "cacheFilter": false,
+            "required": false,
+            "timeOptions": [
+                {
+                    "timeOptionsId": null,
+                    "name": "Last 3 Hours",
+                    "value": "LAST_3_HOURS",
+                    "minValue": 1,
+                    "maxValue": 3,
+                    "info": null,
+                    "maxRangeValue": 0,
+                    "clientId": "default0",
+                    "tenantId": null
+                },
+                {
+                    "timeOptionsId": null,
+                    "name": "Last 24 Hours",
+                    "value": "LAST_24_HOURS",
+                    "minValue": 1,
+                    "maxValue": 24,
+                    "info": null,
+                    "maxRangeValue": 0,
+                    "clientId": "default0",
+                    "tenantId": null
+                },
+                {
+                    "timeOptionsId": null,
+                    "name": "Last 7 Days",
+                    "value": "LAST_7_DAYS",
+                    "minValue": 1,
+                    "maxValue": 168,
+                    "info": null,
+                    "maxRangeValue": 0,
+                    "clientId": "default0",
+                    "tenantId": null
+                },
+                {
+                    "timeOptionsId": null,
+                    "name": "Custom",
+                    "value": "CUSTOM",
+                    "minValue": 1,
+                    "maxValue": 2160,
+                    "info": null,
+                    "maxRangeValue": 0,
+                    "clientId": "default0",
+                    "tenantId": null
+                }
+            ],
+            "additionalInfo": null,
+            "filterInfo": null,
+            "parent": null,
+            "selectLimit": null,
+            "scope": null,
+            "clientId": "default0",
+            "tenantId": null
+        },
+        {
+            "isSeeded": false,
+            "name": "Location",
+            "displayName": "Location",
+            "type": "MULTI_SELECT_TREE",
+            "dataType": "Array",
+            "filterSource": {
+                "rootPath": "$.data",
+                "valuePath": "$.values.siteHierarchyGraphId",
+                "displayValuePath": "$.values.siteHierarchy",
+                "dataSource": {
+                    "type": "REST_API",
+                    "context": {
+                        "pathOrUrl": "/sites",
+                        "servicePath": "/api/assurance/v2",
+                        "serviceName": null,
+                        "servicePort": null,
+                        "namespace": null,
+                        "method": "POST",
+                        "headers": {},
+                        "queryParams": {},
+                        "body": "{\r\n\"startTime\": 0,\r\n\"endTime\": 0,\r\n\"query\": {\r\n\"groupBy\": [],\r\n\"fields\": [\"siteHierarchy\",\"siteHierarchyGraphId\",\"parentSiteId\",\"siteName\"],\r\n\"filters\": [\r\n{\r\n\"key\": \"siteType\",\r\n\"value\": [\r\n\"area\",\r\n\"building\",\r\n\"floor\"\r\n],\r\n\"operator\": \"in\"\r\n}\r\n],\r\n\"target\": \"site\",\r\n\"queryType\": \"summary\",\r\n\"includeMetadata\": true,\r\n\"page\": {\r\n\"limit\": 2000,\r\n\"offset\": 0,\r\n\"orderBy\": [\r\n{\r\n\"name\": \"siteName\",\r\n\"order\": \"asc\"\r\n}\r\n]\r\n}\r\n}\r\n}",
+                        "external": false
+                    },
+                    "bapi": false,
+                    "pagination": {
+                        "limit": 2000,
+                        "beginOffset": 0,
+                        "count": {
+                            "dataSource": {
+                                "type": "COUNT_REST_API",
+                                "context": {
+                                    "pathOrUrl": "/sites",
+                                    "servicePath": "/api/assurance/v2",
+                                    "serviceName": null,
+                                    "servicePort": null,
+                                    "namespace": null,
+                                    "method": "POST",
+                                    "headers": {},
+                                    "queryParams": {},
+                                    "body": "{\r\n\"startTime\": 0,\r\n\"endTime\": 0,\r\n\"query\": {\r\n\"groupBy\": [],\r\n\"fields\": [\"siteHierarchy\",\"siteHierarchyGraphId\",\"parentSiteId\",\"siteName\"],\r\n\"filters\": [\r\n{\r\n\"key\": \"siteType\",\r\n\"value\": [\r\n\"area\",\r\n\"building\",\r\n\"floor\"\r\n],\r\n\"operator\": \"in\"\r\n}\r\n],\r\n\"target\": \"site\",\r\n\"queryType\": \"summary\",\r\n\"includeMetadata\": true,\r\n\"page\": {\r\n\"limit\": 1,\r\n\"offset\": 0,\r\n\"orderBy\": [\r\n{\r\n\"name\": \"siteName\",\r\n\"order\": \"asc\"\r\n}\r\n]\r\n}\r\n}\r\n}",
+                                    "external": false
+                                },
+                                "bapi": false
+                            },
+                            "value": "$.page.pages",
+                            "addlParams": []
+                        }
+                    }
+                }
+            },
+            "cacheFilter": false,
+            "required": false,
+            "timeOptions": null,
+            "additionalInfo": {
+                "treeLevelPath": null,
+                "treeLevels": [],
+                "namePath": "$.values.siteName",
+                "treeNodeMapping": {
+                    "refPath": "$.values.siteId",
+                    "parentRefPath": "$.values.parentSiteId"
+                },
+                "disableLevels": null
+            },
+            "filterInfo": null,
+            "parent": null,
+            "selectLimit": 10,
+            "scope": null,
+            "clientId": "default0",
+            "tenantId": null
+        },
+        {
+            "isSeeded": false,
+            "name": "Wlc",
+            "displayName": "Wireless Controller",
+            "type": "MULTI_SELECT",
+            "dataType": "Array",
+            "filterSource": {
+                "rootPath": "$.response",
+                "valuePath": "$.uuid",
+                "displayValuePath": "$.name",
+                "dataSource": {
+                    "type": "REST_API",
+                    "context": {
+                        "pathOrUrl": "/network-device/summary?fields=name,uuid&order=asc&sortBy=name&limit=2000",
+                        "servicePath": "/api/assurance/v1",
+                        "serviceName": null,
+                        "servicePort": null,
+                        "namespace": null,
+                        "method": "POST",
+                        "headers": {},
+                        "queryParams": {},
+                        "body": "{\"filters\":{},\"role\":\"Wireless Controller\"}",
+                        "external": false
+                    },
+                    "bapi": false
+                }
+            },
+            "cacheFilter": false,
+            "required": false,
+            "timeOptions": null,
+            "additionalInfo": null,
+            "filterInfo": null,
+            "parent": null,
+            "selectLimit": null,
+            "scope": null,
+            "clientId": "default0",
+            "tenantId": null
+        },
+        {
+            "isSeeded": false,
+            "name": "SortBy",
+            "displayName": "Sort By (Descending)",
+            "type": "SINGLE_SELECT_ARRAY",
+            "dataType": "String",
+            "filterSource": {
+                "rootPath": "",
+                "valuePath": "",
+                "displayValuePath": "",
+                "dataSource": {
+                    "type": "STATIC",
+                    "options": [
+                        {
+                            "label": "AP Name",
+                            "value": "name"
+                        },
+                        {
+                            "label": "Max Radio Utilization (%)",
+                            "value": "radioUtil_max"
+                        },
+                        {
+                            "label": "Max TX Utilization (%)",
+                            "value": "txUtilPct_max"
+                        },
+                        {
+                            "label": "Max RX Utilization (%)",
+                            "value": "rxUtilPct_max"
+                        },
+                        {
+                            "label": "Max Client Count",
+                            "value": "radioClientCount_max"
+                        }
+                    ]
+                }
+            },
+            "cacheFilter": false,
+            "required": true,
+            "timeOptions": null,
+            "additionalInfo": null,
+            "filterInfo": null,
+            "parent": null,
+            "selectLimit": null,
+            "scope": null,
+            "clientId": "default0",
+            "tenantId": null
+        },
+        {
+            "isSeeded": false,
+            "name": "Limit",
+            "displayName": "Limit",
+            "type": "SINGLE_SELECT_ARRAY",
+            "dataType": "String",
+            "filterSource": {
+                "rootPath": "",
+                "valuePath": "",
+                "displayValuePath": "",
+                "dataSource": {
+                    "type": "STATIC",
+                    "options": [
+                        {
+                            "label": "10",
+                            "value": "10"
+                        },
+                        {
+                            "label": "25",
+                            "value": "25"
+                        },
+                        {
+                            "label": "50",
+                            "value": "50"
+                        },
+                        {
+                            "label": "ALL",
+                            "value": "999999999"
+                        }
+                    ]
+                }
+            },
+            "cacheFilter": false,
+            "required": true,
+            "timeOptions": null,
+            "additionalInfo": null,
+            "filterInfo": null,
+            "parent": null,
+            "selectLimit": null,
+            "scope": null,
+            "clientId": "default0",
+            "tenantId": null
+        }
+    ]
+}

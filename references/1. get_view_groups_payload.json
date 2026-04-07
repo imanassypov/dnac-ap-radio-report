@@ -1,0 +1,110 @@
+[
+    {
+        "viewGroupId": "357ae6a4-05b0-42c4-8607-7817d35366f2",
+        "name": "SWIM",
+        "description": "View all network devices and their current version of code",
+        "category": "SWIM"
+    },
+    {
+        "viewGroupId": "b3760891-1e1f-465a-a018-bbd428c17018",
+        "name": "Security Advisories",
+        "description": "List of all security advisories discovered by Cisco Catalyst Center",
+        "category": "Security Advisories"
+    },
+    {
+        "viewGroupId": "d7afe5c9-4941-4251-8bf5-0fb643e90888",
+        "name": "Executive Summary",
+        "description": "Analyze how the network is performing with insights into network devices, clients and applications",
+        "category": "Executive"
+    },
+    {
+        "viewGroupId": "c8bfe5c9-4941-4251-8bf5-0fb643e90816",
+        "name": "Access Point",
+        "description": "Contains Access Point related reports",
+        "category": "AP"
+    },
+    {
+        "viewGroupId": "49102789-9e5f-4e11-a788-0f9f49d856a8",
+        "name": "Telemetry",
+        "description": "Lifecycle VG",
+        "category": "Telemetry"
+    },
+    {
+        "viewGroupId": "766de04e-2808-4de7-bb11-c737fe2979a0",
+        "name": "Licensing",
+        "description": "Licensing data and reports",
+        "category": "Licensing"
+    },
+    {
+        "viewGroupId": "d1f59396-bfd7-4de6-829f-0b3abcc7bd17",
+        "name": "Inventory",
+        "description": "List of all network devices discovered by Cisco Catalyst Center",
+        "category": "Inventory"
+    },
+    {
+        "viewGroupId": "6f68ac1e-0d26-4d57-baaa-f440c3c9e488",
+        "name": "Network Devices",
+        "description": "Network Devices",
+        "category": "Network Devices"
+    },
+    {
+        "viewGroupId": "d7afe5c9-4941-4251-8bf5-0fb643e90847",
+        "name": "Client",
+        "description": "Analyze how clients are performing in your network using Client Summary, Top N Summary and Client Detail reports",
+        "category": "Client"
+    },
+    {
+        "viewGroupId": "97afe5c9-4941-4251-8bf5-0fb643e90841",
+        "name": "Rogue and aWIPS",
+        "description": "Analyze the Rogue and aWIPS threat",
+        "category": "Rogue and aWIPS"
+    },
+    {
+        "viewGroupId": "e0ce7b73-18fb-4655-a4e8-952e057384d0",
+        "name": "EoX",
+        "description": "List of all EoX alerts discovered by Cisco Catalyst Center",
+        "category": "EoX"
+    },
+    {
+        "viewGroupId": "4ce5fd8c-d37e-4478-b1ac-8d7a20e989b1",
+        "name": "Configuration Archive",
+        "description": "ConfigArchive",
+        "category": "Network"
+    },
+    {
+        "viewGroupId": "8e14930c-f229-4cd0-b8e5-3a588efc6be5",
+        "name": "Compliance",
+        "description": "Network Device",
+        "category": "Network"
+    },
+    {
+        "viewGroupId": "2164b90a-c6a4-11ea-87d0-0242ac130003",
+        "name": "AI Endpoint Analytics",
+        "description": "DCS",
+        "category": "AI Endpoint Analytics"
+    },
+    {
+        "viewGroupId": "35d0cc41-e170-4e51-87e2-97dc1c8931ea",
+        "name": "Long Term",
+        "description": "AI Cloud-based Reports",
+        "category": "Cloud"
+    },
+    {
+        "viewGroupId": "3e69c2fd-b96c-42e8-a172-9cdc10c35e2a",
+        "name": "Group Pair Communication Analytics",
+        "description": "Group Pair Communication Analytics",
+        "category": "Activity"
+    },
+    {
+        "viewGroupId": "59c08996-b335-43a6-a6fe-07710f8a48e5",
+        "name": "Group Communication Summary",
+        "description": "Group Communication Summary",
+        "category": "Activity"
+    },
+    {
+        "viewGroupId": "d7afe5c9-4941-4251-8bf5-0fb643e90a12",
+        "name": "Audit Log",
+        "description": "Audit Log Report.",
+        "category": "AuditLog"
+    }
+]

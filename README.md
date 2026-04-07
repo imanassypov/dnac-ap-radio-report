@@ -188,7 +188,7 @@ No API call is made in this step.
 
 Submits the assembled payload to create the flexible report definition in Catalyst Center. The response includes a `reportId` which identifies this report for all subsequent steps.
 
-> **`SCHEDULE_NOW` does not auto-execute.** The create response returns `"executions": []` and `"reportWasExecuted": false`. `SCHEDULE_NOW` means the report will run *immediately when triggered* (as opposed to a future scheduled time). You must still call the execute endpoint — the script does this in step 7.
+> **`SCHEDULE_NOW` auto-executes on creation.** The create response returns `"executions": []` at the moment of creation, but the execution is already running. Within a few seconds `GET /executions` returns an entry with the `executionId`. The script polls this endpoint until the ID appears, then proceeds to status polling. No separate POST to the execute endpoint is needed — it returns 404 on this instance.
 
 | Method | Endpoint |
 | --- | --- |
@@ -198,7 +198,7 @@ Submits the assembled payload to create the flexible report definition in Cataly
 
 **Step 7 — Wait for execution**
 
-Triggers execution of the report by POSTing to the execute endpoint. `SCHEDULE_NOW` does not auto-execute — it only means the report runs immediately when triggered, rather than at a scheduled future time. The execute response contains the `executionId` used for polling in step 8.
+`SCHEDULE_NOW` auto-executes the report on creation. The create response has `executions: []` but within seconds `GET /reports/{reportId}/executions` returns an entry with the `executionId`. The script polls this endpoint until the ID appears, then proceeds to status polling. No separate execute call is needed.
 
 ---
 
@@ -304,7 +304,7 @@ These are quirks discovered during testing against a real Catalyst Center 2.3.7.
 
 | Behaviour | Details |
 | --- | --- |
-| `SCHEDULE_NOW` means run-now, not auto-run | `SCHEDULE_NOW` means the report will execute *immediately when you trigger it* via the execute endpoint, as opposed to being scheduled for a future time. The create response always returns `"executions": []` — you must still POST to the execute endpoint to start the job. |
+| `SCHEDULE_NOW` auto-executes on creation | When you POST a report with `"schedule": {"type": "SCHEDULE_NOW"}`, Catalyst Center immediately starts execution. The create response shows `"executions": []` but the job is already running. Poll `GET /reports/{reportId}/executions` until `executions[0].executionId` appears. Do not POST to the `/execute` endpoint — it returns 404 because the job already started. |
 | `dataCategory` comes from the view group `category` field | The view group list returns a `category` field (e.g. `"AP"`), not `dataCategory`. The script maps this automatically. |
 | `viewGroupVersion` is not always returned | On some Catalyst Center instances the view metadata does not include `viewGroupVersion`. The script defaults to `"2.0.0"` which is correct for 2.3.7.x. |
 | All filters must be included | The create-report API requires every filter defined by the view to be present in the payload, even optional ones with empty values. Omitting them causes a 412 validation error. |

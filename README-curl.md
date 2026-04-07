@@ -251,10 +251,10 @@ There is no API call in this step. Construct the JSON body for step 6 from the v
 
 Key decisions baked into this payload:
 
-- `"schedule": {"type": "SCHEDULE_NOW"}` means the report will run **immediately when triggered** (as opposed to a future scheduled time). It does **not** auto-execute — you must still POST to the execute endpoint in step 7.
+- `"schedule": {"type": "SCHEDULE_NOW"}` tells Catalyst Center to **auto-execute the report immediately on creation**. No separate execute call is needed. The `executionId` appears in `GET /executions` within seconds of creation.
 - `"deliveries": [{"type": "DOWNLOAD"}]` is the required default delivery type. The array must have exactly one entry.
 - `"format": {"formatType": "JSON", "name": "JSON"}` requests JSON output.
-- `"fieldGroups"` must include the actual field group definition from the step 4 response, not an empty array.
+- `"fieldGroups": []` — send an empty array. Catalyst Center automatically selects all available fields. Sending the extracted `fieldGroups` from step 4 (which contains an internal `tableId`) causes a proxy-level 500 error on this instance.
 - `"filters"` must include **all** filters defined by the view. Required filters need valid values; optional MULTI_SELECT and MULTI_SELECT_TREE filters take an empty array; TIME_RANGE and SINGLE_SELECT_ARRAY filters need the specific value shapes shown below.
 
 > **SINGLE_SELECT_ARRAY values** must be an array of `{"value": ..., "displayValue": ...}` objects, not a plain string.
@@ -283,7 +283,7 @@ REPORT_PAYLOAD=$(jq -n \
       name: $vname,
       viewId: $vid,
       format: { formatType: "JSON", name: "JSON" },
-      fieldGroups: [],
+      fieldGroups: [],   # empty = DNAC auto-selects all fields
       filters: [
         {
           name: "TimeRange", displayName: "Time Range", type: "TIME_RANGE",
@@ -342,30 +342,42 @@ Expected output:
 Report ID: 9d4dca0a-723b-4fea-8f44-3c5c6db4ef51
 ```
 
-> **What `SCHEDULE_NOW` actually means:** The create response will show `"executions": []` and `"reportWasExecuted": false`. `SCHEDULE_NOW` does **not** auto-execute the report — it means the report will run immediately *when you trigger it* via the execute endpoint in step 7, rather than at a future scheduled time. You must still call the execute endpoint.
+> **`SCHEDULE_NOW` auto-executes on creation.** The create response returns `"executions": []` and `"reportWasExecuted": false` at the moment of creation, but the execution is already queued. Within a few seconds, `GET /executions` will return an entry with an `executionId` and `"reportWasExecuted": true`. **Do not POST to the execute endpoint** — it returns 404 because the report was already executed.
 >
-> You can verify this with:
+> Verify anytime with:
 > ```bash
-> echo "${CREATE_RESPONSE}" | jq '{reportId, executions, reportWasExecuted}'
+> curl -sk -X GET "${CC_HOST}/dna/intent/api/v1/data/reports/${REPORT_ID}/executions" \
+>   -H "X-Auth-Token: ${TOKEN}" -H "Accept: application/json" | jq '{reportId,reportWasExecuted,executions}'
 > ```
 
 ---
 
-## Step 7 — Execute the Report
+## Step 7 — Get the Execution ID
 
-`SCHEDULE_NOW` does **not** auto-execute. You must POST to the execute endpoint to trigger the run. The response contains the `executionId` needed for polling in step 8.
+`SCHEDULE_NOW` auto-executes the report on creation. **Do not POST to the execute endpoint** — it will return 404 because the job is already running. Instead, poll `GET /executions` until the `executionId` appears (usually within 1–5 seconds).
 
-**Endpoint:** `POST /dna/data/api/v1/flexible-report/report/{reportId}/execute`
+**Endpoint:** `GET /dna/intent/api/v1/data/reports/{reportId}/executions`
 
 ```bash
-EXEC_RESPONSE=$(curl -sk -X POST \
-  "${CC_HOST}/dna/data/api/v1/flexible-report/report/${REPORT_ID}/execute" \
-  -H "X-Auth-Token: ${TOKEN}" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json")
+# Poll until executionId appears (runs up to 10 times, 3s apart)
+for i in $(seq 1 10); do
+  EXECUTION_ID=$(curl -sk -X GET \
+    "${CC_HOST}/dna/intent/api/v1/data/reports/${REPORT_ID}/executions" \
+    -H "X-Auth-Token: ${TOKEN}" \
+    -H "Accept: application/json" \
+    | jq -r '.executions[0].executionId // empty')
+  if [[ -n "${EXECUTION_ID}" ]]; then
+    echo "Execution ID: ${EXECUTION_ID}"
+    break
+  fi
+  echo "Waiting... (attempt ${i})"
+  sleep 3
+done
+```
 
-EXECUTION_ID=$(echo "${EXEC_RESPONSE}" | jq -r '.executionId // .response.executionId')
-echo "Execution ID: ${EXECUTION_ID}"
+Expected output:
+```
+Execution ID: 63abd8eb-5eae-461e-bd22-13f88265023c
 ```
 
 ---
@@ -533,7 +545,8 @@ echo "      Data category: ${DATA_CATEGORY}"
 echo "[5/9] Building report payload..."
 REPORT_NAME="AP Radio Report $(date '+%Y-%m-%d %H:%M:%S')"
 TZ_ID="America/Toronto"   # Adjust to your local IANA timezone
-FIELD_GROUPS=$(echo "${VIEW_DETAILS}" | jq '.fieldGroups // []')
+# fieldGroups is intentionally empty — Catalyst Center auto-selects all fields.
+# Sending the extracted fieldGroups (which contains internal tableId values) causes a 500 error.
 REPORT_PAYLOAD=$(jq -n \
   --arg cat  "${DATA_CATEGORY}" \
   --arg name "${REPORT_NAME}" \
@@ -542,7 +555,6 @@ REPORT_PAYLOAD=$(jq -n \
   --arg vname "${VIEW_NAME}" \
   --arg vid  "${VIEW_ID}" \
   --arg tz   "${TZ_ID}" \
-  --argjson fg "${FIELD_GROUPS}" \
   '{
     dataCategory: $cat,
     name: $name,
@@ -555,7 +567,7 @@ REPORT_PAYLOAD=$(jq -n \
       name: $vname,
       viewId: $vid,
       format: { formatType: "JSON", name: "JSON" },
-      fieldGroups: $fg,
+      fieldGroups: [],
       filters: [
         {
           name: "TimeRange", displayName: "Time Range", type: "TIME_RANGE",
@@ -586,22 +598,29 @@ CREATE_RESPONSE=$(curl -sk -X POST \
 REPORT_ID=$(echo "${CREATE_RESPONSE}" | jq -r '.reportId // .response.reportId')
 echo "      Report ID: ${REPORT_ID}"
 
-# --- Step 7: Execute the report ---
-# SCHEDULE_NOW does NOT auto-execute. You must POST to the execute endpoint.
-# SCHEDULE_NOW means "run immediately when triggered" vs scheduling for a future time.
-echo "[7/9] Executing the report..."
-EXEC_RESPONSE=$(curl -sk -X POST \
-  "${CC_HOST}/dna/data/api/v1/flexible-report/report/${REPORT_ID}/execute" \
-  -H "X-Auth-Token: ${TOKEN}" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json")
-EXECUTION_ID=$(echo "${EXEC_RESPONSE}" | jq -r '.executionId // .response.executionId')
+# --- Step 7: Get executionId from executions list ---
+# SCHEDULE_NOW auto-executes the report on creation.
+# The create response has executions:[] but within seconds GET /executions returns the entry.
+# Do NOT POST to the execute endpoint — it returns 404 because the job already started.
+echo "[7/9] Polling for execution ID..."
+EXECUTION_ID=""
+for i in $(seq 1 20); do
+  EXECUTION_ID=$(curl -sk -X GET \
+    "${CC_HOST}/dna/intent/api/v1/data/reports/${REPORT_ID}/executions" \
+    -H "X-Auth-Token: ${TOKEN}" \
+    -H "Accept: application/json" \
+    | jq -r '.executions[0].executionId // empty')
+  if [[ -n "${EXECUTION_ID}" && "${EXECUTION_ID}" != "null" ]]; then
+    echo "      Execution ID: ${EXECUTION_ID}"
+    break
+  fi
+  echo "      Waiting for execution ID (attempt ${i})..."
+  sleep 3
+done
 if [[ -z "${EXECUTION_ID}" || "${EXECUTION_ID}" == "null" ]]; then
-  echo "ERROR: Execute endpoint did not return an executionId." >&2
-  echo "${EXEC_RESPONSE}" | jq . >&2
+  echo "ERROR: executionId never appeared after polling." >&2
   exit 1
 fi
-echo "      Execution ID: ${EXECUTION_ID}"
 
 # --- Step 8: Poll execution status ---
 echo "[8/9] Polling execution status (interval: ${POLL_INTERVAL}s, timeout: ${TIMEOUT}s)..."
@@ -660,7 +679,7 @@ echo "Done. Report saved to ${OUTPUT_FILE}"
 | `curl: (60) SSL certificate problem` | Self-signed certificate | Add `-k` to each `curl` command or install the CA chain |
 | `jq` returns `null` for `viewGroupId` | View group match pattern did not align | Inspect step 2 output and adjust the `jq` `test(...)` expression |
 | `reportId` is `null` | Create report request was rejected | Print the full `CREATE_RESPONSE` and inspect the error message |
-| `executionId` is `null` after step 7 | Execute endpoint failed or returned unexpected shape | Print `EXEC_RESPONSE` with `jq .` to see the error message |
+| `executionId` is empty after step 7 | Execution not yet assigned | Wait 3–5 seconds and re-poll `GET /executions` — `SCHEDULE_NOW` queues it asynchronously |
 | HTTP 406 on the download step | Wrong `Accept` header for this instance | Use `Accept: application/octet-stream` instead of `Accept: application/json` |
 | HTTP 412 on create report | A required filter is missing or malformed value shape | Confirm all five filters are in the payload; `SINGLE_SELECT_ARRAY` values must be `[{"value":"...","displayValue":"..."}]` arrays |
 | `apDetailByRadio` is an empty array | No APs managed in this Catalyst Center cluster | Correct behaviour — the API call succeeded. Add APs to inventory to get data. |

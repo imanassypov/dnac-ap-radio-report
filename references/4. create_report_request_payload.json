@@ -1,0 +1,216 @@
+{
+  "dataCategory": "AP",
+  "name": "AP Radio Test 1775603709",
+  "viewGroupId": "c8bfe5c9-4941-4251-8bf5-0fb643e90816",
+  "viewGroupVersion": "2.0.0",
+  "schedule": {
+    "type": "SCHEDULE_NOW",
+    "timeZoneId": "America/Toronto"
+  },
+  "deliveries": [
+    {
+      "type": "DOWNLOAD"
+    }
+  ],
+  "tags": [],
+  "view": {
+    "name": "AP Radio",
+    "viewId": "b1ff1270-e27c-416e-bccc-b929fbd8fe3b",
+    "format": {
+      "formatType": "JSON",
+      "name": "JSON"
+    },
+    "fieldGroups": [
+      {
+        "fieldGroupName": "apDetailByRadio",
+        "fieldGroupDisplayName": "AP Detail by AP Radio",
+        "tableId": "3ab70b14-d258-11e8-a8d5-f2801f1b9345",
+        "fields": [
+          {
+            "name": "ethernetMac",
+            "displayName": "Ethernet MAC Address"
+          },
+          {
+            "name": "apMac",
+            "displayName": "AP Radio MAC Address"
+          },
+          {
+            "name": "slot",
+            "displayName": "Radio"
+          },
+          {
+            "name": "name",
+            "displayName": "AP Name"
+          },
+          {
+            "name": "radioMode",
+            "displayName": "Radio Mode"
+          },
+          {
+            "name": "adminState",
+            "displayName": "Admin State"
+          },
+          {
+            "name": "operState",
+            "displayName": "Operational State"
+          },
+          {
+            "name": "frequency",
+            "displayName": "Frequency (GHz)"
+          },
+          {
+            "name": "siteHierarchy",
+            "displayName": "Site"
+          },
+          {
+            "name": "channels",
+            "displayName": "Channels"
+          },
+          {
+            "name": "txPower",
+            "displayName": "Tx Power (dBm)"
+          },
+          {
+            "name": "memory",
+            "displayName": "Memory Usage (%)"
+          },
+          {
+            "name": "osVersion",
+            "displayName": "OS Version"
+          },
+          {
+            "name": "cpu",
+            "displayName": "CPU Usage (%)"
+          },
+          {
+            "name": "managementIpAddress",
+            "displayName": "IP Address"
+          },
+          {
+            "name": "deviceModel",
+            "displayName": "Device Model"
+          },
+          {
+            "name": "deviceFamily",
+            "displayName": "Device Family"
+          },
+          {
+            "name": "platformId",
+            "displayName": "Platform Id"
+          },
+          {
+            "name": "nwDeviceType",
+            "displayName": "Device Type"
+          },
+          {
+            "name": "upTime",
+            "displayName": "UP Time"
+          },
+          {
+            "name": "wlcName",
+            "displayName": "WLC Name"
+          },
+          {
+            "name": "wlcIpAddr",
+            "displayName": "WLC IP Address"
+          },
+          {
+            "name": "radioNoiseMax_max",
+            "displayName": "Max Radio Noise (dB)"
+          },
+          {
+            "name": "radioUtil_max",
+            "displayName": "Max Radio Utilization (%)"
+          },
+          {
+            "name": "txUtilPct_max",
+            "displayName": "Max TX Utilization (%)"
+          },
+          {
+            "name": "rxUtilPct_max",
+            "displayName": "Max RX Utilization (%)"
+          },
+          {
+            "name": "radioIntf_max",
+            "displayName": "Max Radio Interference (%)"
+          },
+          {
+            "name": "radioClientCount_max",
+            "displayName": "Max Client Count"
+          },
+          {
+            "name": "radioClientCount_avg",
+            "displayName": "Average Client Count"
+          },
+          {
+            "name": "txBytes_sum",
+            "displayName": "Tx (MB)"
+          },
+          {
+            "name": "rxBytes_sum",
+            "displayName": "Rx (MB)"
+          },
+          {
+            "name": "radioAirQualMax_max",
+            "displayName": "Max Radio Air Quality (%)"
+          },
+          {
+            "name": "txUtil_avg",
+            "displayName": "Average Tx Utilization (bps)"
+          },
+          {
+            "name": "rxUtil_avg",
+            "displayName": "Average Rx Utilization (bps)"
+          }
+        ]
+      }
+    ],
+    "filters": [
+      {
+        "name": "TimeRange",
+        "displayName": "Time Range",
+        "type": "TIME_RANGE",
+        "value": {
+          "timeRangeOption": "LAST_7_DAYS",
+          "startDateTime": 0,
+          "endDateTime": 0,
+          "timeZoneId": "America/Toronto"
+        }
+      },
+      {
+        "name": "Location",
+        "displayName": "Location",
+        "type": "MULTI_SELECT_TREE",
+        "value": []
+      },
+      {
+        "name": "Wlc",
+        "displayName": "Wireless Controller",
+        "type": "MULTI_SELECT",
+        "value": []
+      },
+      {
+        "name": "SortBy",
+        "displayName": "Sort By (Descending)",
+        "type": "SINGLE_SELECT_ARRAY",
+        "value": [
+          {
+            "value": "name",
+            "displayValue": "AP Name"
+          }
+        ]
+      },
+      {
+        "name": "Limit",
+        "displayName": "Limit",
+        "type": "SINGLE_SELECT_ARRAY",
+        "value": [
+          {
+            "value": "999999999",
+            "displayValue": "ALL"
+          }
+        ]
+      }
+    ]
+  }
+}
